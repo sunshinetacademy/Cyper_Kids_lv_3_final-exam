@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10182b">
+<title>Sunshine T Academy - Final Cybersecurity Exam Level 03</title>
+<style>
+:root{--navy:#10182b;--navy2:#172642;--yellow:#f5c518;--blue:#3b82f6;--ink:#172033;--muted:#667085;--line:#dce2ec;--bg:#f4f6fa;--green:#15803d;--red:#b91c1c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Tahoma,Arial,sans-serif;color:var(--ink);line-height:1.7}
+header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:25px 18px;text-align:center;border-bottom:5px solid var(--yellow)}
+.brand{color:var(--yellow);font-weight:800;letter-spacing:1px;font-size:14px}.logo{font-size:34px;margin-bottom:3px}
+h1{margin:4px 0;font-size:clamp(22px,4vw,34px)}header p{margin:4px 0;color:#dbe5f6}
+.container{max-width:980px;margin:24px auto;padding:0 14px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 8px 24px rgba(16,24,43,.06);margin-bottom:18px}
+h2{margin-top:0;color:var(--navy)}.sub{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label.field{display:block;font-weight:700;margin-bottom:5px}
+input[type=text],input[type=number],input[type=date]{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;background:#fff}
+button{border:0;border-radius:10px;padding:12px 20px;font:inherit;font-weight:700;cursor:pointer}
+.primary{background:var(--yellow);color:#1b2435}.secondary{background:var(--navy);color:#fff}.outline{background:#fff;border:1px solid var(--line);color:var(--navy)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.notice{background:#fff8d9;border:1px solid #f0d56b;padding:12px 14px;border-radius:10px;font-size:14px}
+.hidden{display:none!important}
+.topbar{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px;position:sticky;top:0;z-index:5;background:#fff;padding:12px;border:1px solid var(--line);border-radius:12px}.timer{font-size:20px;font-weight:900;color:#b91c1c;background:#fff1f2;border:1px solid #fecdd3;border-radius:10px;padding:5px 12px;min-width:100px;text-align:center}.timer.warning{background:#7f1d1d;color:#fff;border-color:#7f1d1d}.question-card{border:1px solid var(--line);border-radius:13px;padding:16px;margin:14px 0;break-inside:avoid}.question-card .question-title{font-size:18px;margin:7px 0 12px}.question-card .question-meta{margin-bottom:5px}.question-card .options{grid-template-columns:1fr 1fr}.exam-locked{background:#fff1f2;border:1px solid #fecaca;color:#991b1b;padding:14px;border-radius:10px;font-weight:800;margin:12px 0}
+.progress{height:10px;background:#e8edf5;border-radius:99px;overflow:hidden;flex:1;min-width:140px}.progress>div{height:100%;background:var(--blue);width:0;transition:width .2s}
+.question-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:13px}
+.pill{background:#eef4ff;color:#1d4ed8;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:700}
+.question-title{font-size:21px;font-weight:800;margin:16px 0}
+.options{display:grid;gap:10px}
+.option{display:flex;align-items:flex-start;gap:10px;border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;background:#fff}
+.option:hover{border-color:var(--blue);background:#f8fbff}
+.option input{margin-top:7px;accent-color:var(--blue);transform:scale(1.15)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
+.jump{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
+.jump button{padding:5px 9px;font-size:12px;background:#edf1f7;color:#344054}
+.jump button.done{background:#dcfce7;color:#166534}.jump button.current{outline:2px solid var(--blue)}
+.summary-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stat{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+.stat strong{display:block;font-size:25px}.correct{color:var(--green)}.wrong{color:var(--red)}.blank{color:#b45309}
+.review-item{border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0;break-inside:avoid}
+.review-item h3{font-size:17px;margin:0 0 8px}.answer-line{margin:7px 0;padding:8px 10px;border-radius:8px}.student-answer.correct-choice{color:#166534;background:#dcfce7;border:1px solid #86efac;font-weight:800}.student-answer.wrong-choice{color:#991b1b;background:#fee2e2;border:1px solid #fca5a5;font-weight:800}.student-answer.blank-choice{color:#92400e;background:#fffbeb;border:1px solid #fcd34d;font-weight:700}.correct-answer{color:#166534;background:#dcfce7;border:1px solid #86efac;font-weight:800}.explain{background:#f1f5f9;padding:10px;border-radius:8px;margin-top:9px}
+.review-item.is-correct{border-right:5px solid var(--green)}.review-item.is-wrong{border-right:5px solid var(--red)}.review-item.is-blank{border-right:5px solid #d97706}
+.print-heading{display:none}
+@media print{.print-heading{display:block;text-align:center;border-bottom:2px solid #222;padding:0 0 10px;margin-bottom:12px}.print-heading h2{margin:0 0 5px}.print-heading p{margin:3px 0;font-weight:700}}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.summary-grid{grid-template-columns:repeat(2,1fr)}.panel{padding:16px}.question-title{font-size:18px}.question-card .options{grid-template-columns:1fr}.timer{font-size:17px}}
+@media print{
+ body{background:#fff;color:#000;font-size:11pt}
+ header{background:#fff!important;color:#000!important;border-bottom:2px solid #000;padding:8px}
+ header p,.brand{color:#000!important}
+ .container{max-width:none;margin:0;padding:0}
+ .panel{box-shadow:none;border:0;padding:8px;margin:0}
+ #reviewPanel{display:block!important}
+ #intro,#examPanel,.no-print,footer{display:none!important}
+ .review-item{page-break-inside:avoid;border:1px solid #999;margin:8px 0;padding:9px}
+ .explain{background:#fff;border:1px solid #ddd}
+ .summary-grid{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">☀️</div>
+ <div class="brand">SUNSHINE T ACADEMY</div>
+ <h1>الامتحان النهائي — Cybersecurity Level 03</h1>
+ <p>Networking &amp; Kali Linux | 100 سؤال اختيار من متعدد</p>
+</header>
+<main class="container">
+<section id="intro" class="panel">
+ <h2>بيانات الطالب</h2>
+ <p class="sub">اكتب بياناتك قبل بدء الامتحان. تاريخ اليوم يُسجل تلقائيًا. مدة الامتحان 60 دقيقة تبدأ عند الضغط على «بدء الامتحان».</p>
+ <div class="grid">
+  <div><label class="field" for="studentName">اسم الطالب بالكامل</label><input id="studentName" type="text" maxlength="100" autocomplete="name" placeholder="اكتب الاسم هنا"></div>
+  <div><label class="field" for="studentAge">العمر</label><input id="studentAge" type="number" min="8" max="18" placeholder="العمر بالسنوات"></div>
+  <div><label class="field" for="examDate">تاريخ الامتحان</label><input id="examDate" type="date" readonly></div>
+  <div><label class="field">مدة الامتحان</label><input type="text" value="60 دقيقة" readonly></div>
+ </div>
+ <div class="notice" style="margin-top:16px">تعليمات: الامتحان يتكون من 100 سؤال في صفحة واحدة، لكل سؤال أربعة اختيارات وإجابة واحدة صحيحة. لديك 60 دقيقة فقط، ويمكنك تعديل إجاباتك قبل التسليم أو انتهاء الوقت.</div>
+ <div class="actions"><button class="primary" id="startBtn">بدء الامتحان</button></div>
+ <p id="introError" class="wrong" role="alert"></p>
+</section>
+
+<section id="examPanel" class="panel hidden">
+ <div class="topbar">
+  <strong>الامتحان — 100 سؤال</strong>
+  <div class="progress" aria-label="نسبة الإجابة"><div id="progressFill"></div></div>
+  <span id="answeredCount" class="pill">تمت الإجابة: 0 / 100</span>
+  <span id="timer" class="timer" role="timer" aria-live="off">60:00</span>
+ </div>
+ <div class="notice">الأسئلة كلها موجودة في صفحة واحدة بالترتيب الرأسي. يمكنك تعديل أي إجابة قبل التسليم. الوقت المتاح ساعة واحدة فقط.</div>
+ <div id="timeExpired" class="exam-locked hidden">انتهى الوقت. تم إيقاف تعديل الإجابات، ويجب تسليم ورقة الامتحان الآن.</div>
+ <div id="allQuestions"></div>
+ <div class="actions"><button class="primary" id="submitBtn">تسليم ورقة الإجابة</button></div>
+</section>
+
+<section id="reviewPanel" class="panel hidden">
+ <div class="no-print">
+  <h2>نتيجة الامتحان والتصحيح</h2>
+  <p class="sub">راجع إجابتك والإجابة الصحيحة والتفسير لكل سؤال.</p>
+ </div>
+ <div class="print-heading">
+  <h2>Sunshine T Academy</h2>
+  <p>نتيجة الامتحان النهائي — Cybersecurity Level 03</p>
+  <p id="printStudentName"></p>
+  <p id="printExamDate"></p>
+ </div>
+ <div class="summary-grid">
+  <div class="stat"><strong id="score" class="correct">0 / 100</strong><span>الدرجة</span></div>
+  <div class="stat"><strong id="correctCount" class="correct">0</strong><span>إجابات صحيحة</span></div>
+  <div class="stat"><strong id="wrongCount" class="wrong">0</strong><span>إجابات خاطئة</span></div>
+  <div class="stat"><strong id="blankCount" class="blank">0</strong><span>أسئلة منسية</span></div>
+ </div>
+ <div id="studentSummary" style="margin:14px 0;font-weight:700"></div>
+ <div class="notice no-print">اضغط «طباعة النتيجة / حفظ PDF»، ومن نافذة الطباعة اختر Save as PDF أو Microsoft Print to PDF. اسم المستند سيُضبط تلقائيًا باسم الامتحان واسم الطالب. بعد الضغط على زر الطباعة سيتم إتاحة مغادرة صفحة النتيجة.</div>
+ <div class="actions no-print"><button class="primary" id="printBtn">طباعة النتيجة / حفظ PDF</button><span id="printStatus" class="sub" aria-live="polite"></span></div>
+ <div id="reviewList"></div>
+</section>
+</main>
+<footer>Sunshine T Academy — بنحوّل الحلم لكود</footer>
+
+<script>
+const BANK = [{"cat": "Networking 1 — Introduction to Networking", "q": "ما المقصود بشبكة الكمبيوتر؟", "opts": ["مجموعة أجهزة متصلة لتبادل البيانات والموارد", "برنامج لتصميم الصور فقط", "نوع من وحدات التخزين", "لغة برمجة"], "a": 0, "exp": "الشبكة تربط أجهزة متعددة لتبادل البيانات والموارد باستخدام وسائل اتصال وبروتوكولات."}, {"cat": "Networking 1 — Introduction to Networking", "q": "أي جهاز يُستخدم عادةً لربط عدة أجهزة داخل شبكة محلية LAN؟", "opts": ["Switch", "Printer", "Monitor", "Keyboard"], "a": 0, "exp": "الـSwitch يربط الأجهزة داخل الشبكة المحلية ويساعدها على تبادل البيانات."}, {"cat": "Networking 1 — Introduction to Networking", "q": "ما الوظيفة الأساسية للـRouter؟", "opts": ["ربط شبكات مختلفة وتوجيه البيانات بينها", "عرض صفحات الويب", "تخزين كلمات المرور", "تحويل النص إلى صورة"], "a": 0, "exp": "الراوتر يوجّه الحزم بين الشبكات المختلفة، مثل شبكة المنزل والإنترنت."}, {"cat": "Networking 1 — Introduction to Networking", "q": "أي نوع شبكة يغطي عادةً مساحة صغيرة مثل المنزل أو معمل المدرسة؟", "opts": ["LAN", "WAN", "PAN", "Internet backbone"], "a": 0, "exp": "LAN تعني Local Area Network وتغطي مساحة محلية محدودة."}, {"cat": "Networking 1 — Introduction to Networking", "q": "ما الفرق الصحيح بين Internet وWorld Wide Web؟", "opts": ["الإنترنت بنية الشبكات العالمية، والويب خدمة تعمل فوقها", "هما اسمان لنفس الجهاز", "الويب هو كابل الإنترنت", "الإنترنت مجموعة صفحات HTML فقط"], "a": 0, "exp": "الإنترنت شبكة عالمية، أما الويب فهو خدمة من الخدمات التي تستخدم الإنترنت."}, {"cat": "Networking 1 — Introduction to Networking", "q": "ما دور DNS عند كتابة اسم موقع في المتصفح؟", "opts": ["ترجمة اسم النطاق إلى عنوان IP", "تشفير شاشة الكمبيوتر", "توزيع الكهرباء على الراوتر", "تغيير عنوان MAC"], "a": 0, "exp": "DNS يساعد في العثور على عنوان IP المرتبط باسم النطاق."}, {"cat": "Networking 1 — Introduction to Networking", "q": "في نموذج Client/Server، من الذي يطلب الخدمة عادةً؟", "opts": ["Client", "Server", "Switch", "Access Point"], "a": 0, "exp": "الـClient يرسل طلبًا، والـServer يقدم الخدمة أو المورد المطلوب."}, {"cat": "Networking 1 — Introduction to Networking", "q": "أي مما يلي يُعد Transmission Medium؟", "opts": ["كابل Ethernet", "نظام تشغيل", "عنوان IP", "متصفح ويب"], "a": 0, "exp": "وسيط النقل هو الطريق الذي تنتقل خلاله البيانات، مثل الكابلات أو الاتصال اللاسلكي."}, {"cat": "Networking 2 — OSI & TCP/IP", "q": "كم عدد طبقات نموذج OSI؟", "opts": ["7", "4", "5", "9"], "a": 0, "exp": "نموذج OSI يتكون من سبع طبقات."}, {"cat": "Networking 2 — OSI & TCP/IP", "q": "أي طبقة في OSI مسؤولة عن التوجيه والعناوين المنطقية IP؟", "opts": ["Network", "Physical", "Session", "Presentation"], "a": 0, "exp": "طبقة Network تتعامل مع عناوين IP واختيار المسار بين الشبكات."}, {"cat": "Networking 2 — OSI & TCP/IP", "q": "أي طبقة ترتبط عادةً بعناوين MAC وEthernet Frames؟", "opts": ["Data Link", "Application", "Transport", "Session"], "a": 0, "exp": "طبقة Data Link تتعامل مع الإطارات وعناوين MAC على الوصلة المحلية."}, {"cat": "Networking 2 — OSI & TCP/IP", "q": "أي طبقة ترتبط ببروتوكولي TCP وUDP؟", "opts": ["Transport", "Physical", "Presentation", "Data Link"], "a": 0, "exp": "طبقة Transport مسؤولة عن النقل بين التطبيقات وتضم TCP وUDP."}, {"cat": "Networking 2 — OSI & TCP/IP", "q": "ما المقصود بـ Encapsulation؟", "opts": ["إضافة معلومات تحكم إلى البيانات أثناء نزولها عبر الطبقات", "حذف كل عناوين الشبكة", "إيقاف الاتصال", "تحويل IP إلى MAC دائمًا"], "a": 0, "exp": "أثناء Encapsulation تضيف الطبقات معلوماتها مثل رؤوس البروتوكولات لتجهيز البيانات للإرسال."}, {"cat": "Networking 2 — OSI & TCP/IP", "q": "ما اسم وحدة البيانات الشائع في طبقة Data Link؟", "opts": ["Frame", "Bit", "Segment", "File"], "a": 0, "exp": "وحدة البيانات في طبقة Data Link تسمى Frame."}, {"cat": "Networking 2 — OSI & TCP/IP", "q": "أي نموذج يتكون في صورته الشائعة من أربع طبقات؟", "opts": ["TCP/IP", "OSI", "HTML", "USB"], "a": 0, "exp": "نموذج TCP/IP الشائع يتكون من Application وTransport وInternet وNetwork Access."}, {"cat": "Networking 2 — OSI & TCP/IP", "q": "أي بروتوكول يُستخدم عادةً لطلب صفحات الويب؟", "opts": ["HTTP", "ARP", "ICMP", "Ethernet"], "a": 0, "exp": "HTTP بروتوكول من طبقة Application يُستخدم لنقل موارد الويب."}, {"cat": "Networking 3 — IP Addressing & Subnet Mask", "q": "كم عدد البِتّات في عنوان IPv4؟", "opts": ["32", "64", "128", "16"], "a": 0, "exp": "IPv4 يتكون من 32 بتًا."}, {"cat": "Networking 3 — IP Addressing & Subnet Mask", "q": "أي عنوان يقع ضمن نطاق IPv4 الخاص 192.168.0.0/16؟", "opts": ["192.168.1.25", "8.8.8.8", "172.40.1.1", "200.10.1.1"], "a": 0, "exp": "العنوان 192.168.1.25 يقع ضمن النطاق الخاص 192.168.0.0/16."}, {"cat": "Networking 3 — IP Addressing & Subnet Mask", "q": "ما وظيفة Subnet Mask؟", "opts": ["تحديد جزء الشبكة وجزء الأجهزة في عنوان IP", "تحديد سرعة المعالج", "تشفير كلمة السر", "تحديد نوع كابل الشاشة"], "a": 0, "exp": "قناع الشبكة يساعد في تحديد أي بتات تنتمي للشبكة وأيها للأجهزة."}, {"cat": "Networking 3 — IP Addressing & Subnet Mask", "q": "ماذا تعني ‎/24‎ في CIDR؟", "opts": ["أول 24 بتًا تمثل جزء الشبكة", "يوجد 24 جهازًا فقط دائمًا", "العنوان طوله 24 بتًا", "يوجد 24 راوترًا"], "a": 0, "exp": "/24 تعني أن طول بادئة الشبكة 24 بتًا، ويقابلها عادةً 255.255.255.0."}, {"cat": "Networking 3 — IP Addressing & Subnet Mask", "q": "ما المقصود بـ Default Gateway؟", "opts": ["الجهاز الذي يرسل إليه الحاسوب البيانات المتجهة إلى شبكات أخرى", "عنوان الطابعة دائمًا", "اسم شبكة Wi-Fi", "عنوان DNS فقط"], "a": 0, "exp": "الـDefault Gateway هو المسار الافتراضي للخروج من الشبكة المحلية إلى شبكات أخرى."}, {"cat": "Networking 3 — IP Addressing & Subnet Mask", "q": "أي عنوان من التالي عنوان IPv6؟", "opts": ["2001:db8::1", "192.168.1.1", "10.0.0.5", "172.16.0.1"], "a": 0, "exp": "IPv6 يستخدم تمثيلًا سداسيًا عشريًا مفصولًا بنقطتين، وطوله 128 بتًا."}, {"cat": "Networking 3 — IP Addressing & Subnet Mask", "q": "ما الفرق الأساسي بين IP وMAC؟", "opts": ["IP عنوان منطقي للشبكة، وMAC عنوان لواجهة الشبكة", "كلاهما كلمة مرور", "MAC يُستخدم لتصفح المواقع فقط", "IP لا يتغير مطلقًا في أي ظرف"], "a": 0, "exp": "IP يُستخدم للتوجيه المنطقي، بينما MAC يعرّف واجهة الشبكة على الوصلة المحلية."}, {"cat": "Networking 3 — IP Addressing & Subnet Mask", "q": "عنوان الجهاز 192.168.1.20 وقناع الشبكة 255.255.255.0. ما عنوان الشبكة؟", "opts": ["192.168.1.0", "192.168.1.20", "192.168.0.0", "192.168.1.255"], "a": 0, "exp": "مع القناع /24 تكون أول ثلاثة أجزاء هي جزء الشبكة، فيكون Network Address هو 192.168.1.0."}, {"cat": "Networking 4 — Network Devices & Ethernet", "q": "أي جهاز يربط أجهزة LAN اعتمادًا على عناوين MAC؟", "opts": ["Switch", "Router", "Modem", "DNS Server"], "a": 0, "exp": "الـSwitch يتعلم عناوين MAC ويستخدمها لتوجيه الإطارات داخل الشبكة المحلية."}, {"cat": "Networking 4 — Network Devices & Ethernet", "q": "أي جهاز يربط شبكة المنزل بمزود خدمة الإنترنت عبر خط الاتصال؟", "opts": ["Modem أو ONT", "Keyboard", "Hub USB", "Repeater شاشة"], "a": 0, "exp": "المودم أو ONT ينهي وصلة مزود الخدمة ويوفر الاتصال بالشبكة."}, {"cat": "Networking 4 — Network Devices & Ethernet", "q": "ما وظيفة Access Point؟", "opts": ["توفير اتصال لاسلكي وربط الأجهزة بالشبكة", "توزيع عناوين MAC يدويًا فقط", "تشغيل نظام التشغيل", "تخزين صفحات الإنترنت"], "a": 0, "exp": "نقطة الوصول تسمح للأجهزة اللاسلكية بالاتصال بالشبكة."}, {"cat": "Networking 4 — Network Devices & Ethernet", "q": "إذا أراد جهاز إرسال بيانات إلى عنوان IP خارج شبكته المحلية، فأين يرسل الإطار أولًا؟", "opts": ["إلى MAC الخاص بالـDefault Gateway", "إلى MAC الخاص بخادم الموقع مباشرةً عبر الإنترنت", "إلى عنوان DNS كنص", "إلى الطابعة"], "a": 0, "exp": "الجهاز يرسل الإطار محليًا إلى الراوتر، مع بقاء عنوان IP الوجهة هو عنوان الجهاز البعيد."}, {"cat": "Networking 4 — Network Devices & Ethernet", "q": "أي جهاز يرشح حركة المرور وفق قواعد أمنية؟", "opts": ["Firewall", "Monitor", "Access Point فقط", "Patch Panel"], "a": 0, "exp": "الـFirewall يطبق قواعد للسماح بحركة مرور معينة أو منعها."}, {"cat": "Networking 4 — Network Devices & Ethernet", "q": "ما الفرق الأساسي بين Hub وSwitch؟", "opts": ["Hub يكرر الإشارة للمنافذ، بينما Switch يوجّه الإطارات بناءً على MAC", "Hub يوجه بين الشبكات وSwitch يطبع المستندات", "لا يوجد أي فرق", "Switch لا يحتاج كهرباء"], "a": 0, "exp": "الـHub لا يتعلم عناوين MAC مثل Switch، بل يكرر الإشارة إلى منافذه."}, {"cat": "Networking 4 — Network Devices & Ethernet", "q": "في تصميم معمل به أجهزة سلكية وأجهزة Wi-Fi، ما الجهاز المناسب لتوفير Wi-Fi؟", "opts": ["Access Point", "Printer", "Firewall فقط", "Patch Cable"], "a": 0, "exp": "Access Point يوفر اتصالًا لاسلكيًا للأجهزة ويمكّنها من الوصول إلى الشبكة."}, {"cat": "Networking 5 — ARP & Default Gateway", "q": "ما الوظيفة الأساسية لبروتوكول ARP في IPv4؟", "opts": ["معرفة عنوان MAC المرتبط بعنوان IPv4 على الشبكة المحلية", "ترجمة أسماء المواقع إلى IP", "تشفير البيانات", "تحديد مسار الإنترنت عالميًا"], "a": 0, "exp": "ARP يساعد الجهاز في معرفة MAC المقابل لعنوان IPv4 محلي."}, {"cat": "Networking 5 — ARP & Default Gateway", "q": "ماذا يحدث عادةً عند عدم وجود مدخل مناسب في ARP Cache؟", "opts": ["يرسل الجهاز ARP Request على الشبكة المحلية", "يعيد تشغيل الراوتر تلقائيًا", "يرسل كلمة المرور إلى DNS", "يغير عنوان IP"], "a": 0, "exp": "يرسل الجهاز طلب ARP لمعرفة MAC المطلوب على الشبكة المحلية."}, {"cat": "Networking 5 — ARP & Default Gateway", "q": "أي أمر يعرض جدول ARP في Windows؟", "opts": ["arp -a", "ip route", "traceroute", "whoami"], "a": 0, "exp": "الأمر arp -a يعرض إدخالات ARP المعروفة في Windows."}, {"cat": "Networking 5 — ARP & Default Gateway", "q": "أي أمر من التالي يعرض جيران الشبكة في Linux؟", "opts": ["ip neigh", "ipconfig /all", "nslookup", "mkdir"], "a": 0, "exp": "الأمر ip neigh يعرض جدول الجيران، بما فيه معلومات ربط عناوين IP وMAC."}, {"cat": "Networking 5 — ARP & Default Gateway", "q": "إذا كانت الوجهة خارج الشبكة المحلية، فما عنوان MAC الذي يحتاج الجهاز إلى معرفته لإرسال الإطار الأول؟", "opts": ["MAC الخاص بالـDefault Gateway", "MAC الخاص بالخادم البعيد مباشرةً", "MAC الخاص بـDNS دائمًا", "لا يحتاج أي MAC"], "a": 0, "exp": "الإطار الأول يذهب إلى البوابة المحلية، لذلك يحتاج الجهاز MAC الخاص بها."}, {"cat": "Networking 5 — ARP & Default Gateway", "q": "هل يبحث ARP في جهازك عن MAC لخادم بعيد عبر الإنترنت؟", "opts": ["لا، ARP يُستخدم للربط المحلي على الوصلة", "نعم، يبحث عبر الإنترنت كله", "نعم، لكنه يعمل مع IPv6 فقط", "يبحث عن كلمة مرور الخادم"], "a": 0, "exp": "ARP لا يعبر الراوترات للبحث عن MAC جهاز بعيد؛ كل وصلة محلية لها عناوين MAC الخاصة بها."}, {"cat": "Networking 5 — ARP & Default Gateway", "q": "ما الذي يوضحه ARP Reply؟", "opts": ["عنوان MAC المرتبط بعنوان IP المطلوب", "كلمة مرور شبكة Wi-Fi", "سرعة الإنترنت", "اسم نظام التشغيل"], "a": 0, "exp": "الرد يزوّد الجهاز بعنوان MAC الذي طلبه."}, {"cat": "Networking 5 — ARP & Default Gateway", "q": "أثناء تحليل ARP في Simulation Mode، ما الرسالة التي يبدأ بها الجهاز طلب معرفة MAC؟", "opts": ["ARP Request", "DNS Reply", "HTTP GET", "TCP FIN"], "a": 0, "exp": "ARP Request هو الطلب الذي يسأل عن MAC المقابل لعنوان IP."}, {"cat": "Networking 6 — Routing Basics", "q": "ما وظيفة Routing Table؟", "opts": ["تحتوي معلومات تساعد الراوتر على اختيار مسار الحزم", "تخزن كلمات مرور Wi-Fi", "تسجل أسماء المستخدمين", "تعرض الملفات المحذوفة"], "a": 0, "exp": "جدول التوجيه يحتوي المسارات التي يستخدمها الراوتر لتحديد وجهة الحزم."}, {"cat": "Networking 6 — Routing Basics", "q": "ما المقصود بـ Next Hop؟", "opts": ["الراوتر أو الوجهة التالية التي تُرسل إليها الحزمة", "آخر جهاز أطفأ الحاسوب", "عنوان MAC للطابعة دائمًا", "اسم البروتوكول"], "a": 0, "exp": "Next Hop هو القفزة التالية التي ينبغي إرسال الحزمة إليها."}, {"cat": "Networking 6 — Routing Basics", "q": "ما معنى Default Route في IPv4؟", "opts": ["مسار يُستخدم عندما لا يوجد مسار أكثر تحديدًا مناسبًا", "مسار خاص بالطابعة فقط", "منع كل الحزم", "تغيير عنوان IP"], "a": 0, "exp": "المسار 0.0.0.0/0 هو المسار الافتراضي عند عدم وجود تطابق أكثر تحديدًا."}, {"cat": "Networking 6 — Routing Basics", "q": "ما المقصود بـ Longest Prefix Match؟", "opts": ["اختيار المسار ذي أطول بادئة مطابقة للوجهة", "اختيار أسرع كابل دائمًا", "اختيار أول مسار في الجدول", "اختيار المسار الأقل عددًا من الأجهزة"], "a": 0, "exp": "الراوتر يفضّل المسار الأكثر تحديدًا، أي صاحب أطول بادئة مطابقة."}, {"cat": "Networking 6 — Routing Basics", "q": "أي نوع مسار يُضاف يدويًا بواسطة مسؤول الشبكة؟", "opts": ["Static Route", "Dynamic Route", "Connected Route", "ARP Reply"], "a": 0, "exp": "المسار الثابت Static Route يُكوّنه المسؤول يدويًا."}, {"cat": "Networking 6 — Routing Basics", "q": "أي بروتوكول يُعد مثالًا على Dynamic Routing؟", "opts": ["OSPF", "HTTP", "FTP", "ARP"], "a": 0, "exp": "OSPF بروتوكول توجيه ديناميكي يتبادل معلومات المسارات بين الراوترات."}, {"cat": "Networking 6 — Routing Basics", "q": "إذا لم يستطع جهاز في شبكة A الوصول إلى شبكة B، فما إعداد أساسي يجب التحقق منه على الجهاز؟", "opts": ["Default Gateway", "خلفية سطح المكتب", "اسم ملف Word", "دقة الشاشة"], "a": 0, "exp": "البوابة الافتراضية الخاطئة قد تمنع الجهاز من إرسال البيانات إلى شبكات أخرى."}, {"cat": "Networking 6 — Routing Basics", "q": "ما الفرق الأساسي بين Connected Route وStatic Route؟", "opts": ["Connected يظهر بسبب شبكة متصلة مباشرة، وStatic يضيفه المسؤول يدويًا", "كلاهما يعني DNS", "Connected خاص بالإنترنت فقط", "Static يتعلمه الراوتر تلقائيًا من OSPF"], "a": 0, "exp": "الراوتر يعرف الشبكات المتصلة مباشرة من واجهاته، بينما يُدخل المسؤول المسارات الثابتة."}, {"cat": "Networking 7 — IoT Home Gateway", "q": "ما المقصود بإنترنت الأشياء IoT؟", "opts": ["أجهزة مادية متصلة بالشبكة ويمكنها تبادل البيانات", "مواقع إنترنت فقط", "نوع من كابلات Ethernet", "برنامج لمعالجة النصوص"], "a": 0, "exp": "IoT يشير إلى أجهزة مادية مزودة بقدرات اتصال واستشعار أو تحكم."}, {"cat": "Networking 7 — IoT Home Gateway", "q": "ما الدور المتوقع لـHome Gateway في منزل ذكي؟", "opts": ["ربط أجهزة المنزل الذكي بالشبكة وإدارة اتصالها", "تحويل الشاشة إلى طابعة", "زيادة سعة القرص الصلب", "استبدال كل أجهزة الاستشعار"], "a": 0, "exp": "بوابة المنزل الذكي تعمل كنقطة ربط وإدارة لاتصال أجهزة IoT."}, {"cat": "Networking 7 — IoT Home Gateway", "q": "أي مما يلي مثال على جهاز IoT منزلي؟", "opts": ["مصباح ذكي متصل بالشبكة", "كتاب ورقي عادي", "كابل HDMI غير متصل", "قلم رصاص"], "a": 0, "exp": "المصباح الذكي المتصل بالشبكة مثال لجهاز إنترنت الأشياء."}, {"cat": "Networking 7 — IoT Home Gateway", "q": "لماذا ينبغي حماية أجهزة المنزل الذكي بكلمات مرور وتحديثات مناسبة؟", "opts": ["لتقليل فرص الوصول غير المصرح به واستغلال الثغرات", "لزيادة حجم الشاشة", "لإلغاء الحاجة إلى الشبكة", "لجعل الجهاز يعمل دون كهرباء"], "a": 0, "exp": "الأجهزة المتصلة قد تشكل مدخلًا للمخاطر إذا تُركت بإعدادات ضعيفة أو قديمة."}, {"cat": "Networking 7 — IoT Home Gateway", "q": "ما الإجراء الأفضل عند إضافة جهاز ذكي جديد إلى شبكة المنزل؟", "opts": ["تغيير كلمة المرور الافتراضية وتحديث الجهاز إن توفرت تحديثات", "ترك كلمة المرور الافتراضية", "مشاركة بيانات الدخول علنًا", "تعطيل كل وسائل الحماية"], "a": 0, "exp": "تغيير بيانات الدخول الافتراضية والتحديثات يقللان مخاطر الاختراق."}, {"cat": "Networking 7 — IoT Home Gateway", "q": "أي وصف يعبّر عن Sensor في نظام IoT؟", "opts": ["مكوّن يجمع بيانات من البيئة مثل الحرارة أو الحركة", "جهاز يوجه الحزم بين الشبكات فقط", "نوع من عناوين IP", "برنامج لتنسيق المستندات"], "a": 0, "exp": "الحساس يقيس قيمة أو يكتشف حدثًا من البيئة ويرسل بياناته للنظام."}, {"cat": "Networking 7 — IoT Home Gateway", "q": "عند اختبار مشروع IoT في Packet Tracer، ما السلوك الأفضل؟", "opts": ["التحقق من الاتصال وحالة الأجهزة وإعدادات البوابة", "افتراض أن كل الأجهزة متصلة دون اختبار", "حذف إعدادات الشبكة", "تغيير عناوين الأجهزة عشوائيًا"], "a": 0, "exp": "الاختبار المنظم يساعد على التأكد من الاتصال الصحيح بين الأجهزة والبوابة."}, {"cat": "Kali 1 — Linux Fundamentals", "q": "ما هو Kali Linux؟", "opts": ["توزيعة Linux موجهة لاختبارات الأمن السيبراني والتدريب", "برنامج عروض تقديمية", "نوع من عناوين IP", "محرك بحث"], "a": 0, "exp": "Kali Linux توزيعة مبنية على Linux وتضم أدوات تُستخدم في مجالات الأمن السيبراني."}, {"cat": "Kali 1 — Linux Fundamentals", "q": "ما فائدة Virtual Machine؟", "opts": ["تشغيل نظام تشغيل افتراضي داخل جهاز آخر", "زيادة حجم الشاشة", "تشفير كل الملفات تلقائيًا", "استبدال لوحة المفاتيح"], "a": 0, "exp": "الآلة الافتراضية تتيح تشغيل نظام مستقل افتراضيًا على الجهاز المضيف."}, {"cat": "Kali 1 — Linux Fundamentals", "q": "أي أمر يعرض المسار الحالي في Terminal؟", "opts": ["pwd", "ls", "mkdir", "clear"], "a": 0, "exp": "pwd اختصار Print Working Directory ويعرض المجلد الحالي."}, {"cat": "Kali 1 — Linux Fundamentals", "q": "أي أمر يعرض الملفات والمجلدات في المسار الحالي؟", "opts": ["ls", "cd", "touch", "whoami"], "a": 0, "exp": "ls يعرض محتويات المجلد الحالي."}, {"cat": "Kali 1 — Linux Fundamentals", "q": "ما وظيفة الأمر mkdir؟", "opts": ["إنشاء مجلد جديد", "حذف ملف", "عرض عنوان IP", "تغيير كلمة المرور"], "a": 0, "exp": "mkdir ينشئ Directory جديدًا."}, {"cat": "Kali 1 — Linux Fundamentals", "q": "أي أمر يعرض محتوى ملف نصي في Terminal؟", "opts": ["cat", "pwd", "cd", "ip route"], "a": 0, "exp": "cat يعرض محتوى الملف النصي في الطرفية."}, {"cat": "Kali 1 — Linux Fundamentals", "q": "أي أداة من التالية تُستخدم لتحرير ملف نصي داخل Terminal؟", "opts": ["nano", "ping", "nmap", "ip neigh"], "a": 0, "exp": "nano محرر نصوص يعمل داخل الطرفية."}, {"cat": "Kali 2 — Users & Permissions", "q": "ماذا يعني المستخدم root في Linux؟", "opts": ["المستخدم الإداري ذو الصلاحيات الواسعة", "مستخدم للقراءة فقط دائمًا", "اسم كارت الشبكة", "نوع من الملفات"], "a": 0, "exp": "root هو الحساب الإداري الأعلى صلاحية في Linux."}, {"cat": "Kali 2 — Users & Permissions", "q": "ما وظيفة sudo؟", "opts": ["تشغيل أمر بصلاحيات إدارية وفق الصلاحيات الممنوحة", "حذف كل المستخدمين", "عرض صفحات الويب", "تغيير عنوان MAC"], "a": 0, "exp": "sudo يسمح بتنفيذ أمر بصلاحيات أعلى إذا كان المستخدم مخولًا."}, {"cat": "Kali 2 — Users & Permissions", "q": "ماذا تعني الصلاحية r في rwx؟", "opts": ["Read", "Run only", "Rename", "Route"], "a": 0, "exp": "r تعني Read أي قراءة الملف أو عرض محتواه بحسب نوع العنصر."}, {"cat": "Kali 2 — Users & Permissions", "q": "في النظام الرقمي للصلاحيات، ما قيمة w؟", "opts": ["2", "1", "4", "7"], "a": 0, "exp": "القيم هي r=4 وw=2 وx=1."}, {"cat": "Kali 2 — Users & Permissions", "q": "ماذا تعني chmod 600 لملف؟", "opts": ["المالك يقرأ ويكتب، والآخرون بلا صلاحيات", "كل المستخدمين يقرأون ويكتبون وينفذون", "المالك ينفذ فقط", "الجميع يقرأ فقط"], "a": 0, "exp": "6 للمالك تعني قراءة وكتابة، و0 للمجموعة والآخرين تعني عدم وجود صلاحيات."}, {"cat": "Kali 2 — Users & Permissions", "q": "أي مبدأ أمني يعني منح المستخدم أقل صلاحيات تكفيه لإنجاز عمله؟", "opts": ["Least Privilege", "Open Access", "Full Control for Everyone", "Default Allow All"], "a": 0, "exp": "مبدأ أقل صلاحية يقلل الضرر المحتمل عند إساءة الاستخدام أو اختراق الحساب."}, {"cat": "Kali 2 — Users & Permissions", "q": "ما الأمر المناسب لإضافة صلاحية التنفيذ لملف؟", "opts": ["chmod +x filename", "pwd filename", "ls +x filename", "cat +x filename"], "a": 0, "exp": "chmod +x يضيف صلاحية التنفيذ وفق الفئات التي يستهدفها الأمر."}, {"cat": "Kali 3 — Networking Inside Linux", "q": "أي أمر يعرض واجهات الشبكة وعناوين IP في Linux؟", "opts": ["ip a", "pwd", "nano", "chmod"], "a": 0, "exp": "ip a يعرض عناوين وواجهات الشبكة وحالتها."}, {"cat": "Kali 3 — Networking Inside Linux", "q": "أي أمر يعرض جدول التوجيه في Linux؟", "opts": ["ip route", "ip a", "cat file.txt", "whoami"], "a": 0, "exp": "ip route يعرض مسارات التوجيه ومنها المسار الافتراضي."}, {"cat": "Kali 3 — Networking Inside Linux", "q": "ما وظيفة ping؟", "opts": ["اختبار إمكانية الوصول باستخدام رسائل ICMP Echo", "عرض الملفات المخفية", "تغيير صلاحيات الملفات", "حفظ تقرير نصي"], "a": 0, "exp": "ping يرسل طلبات ICMP Echo ويعرض معلومات عن الردود وزمنها."}, {"cat": "Kali 3 — Networking Inside Linux", "q": "ماذا تعني الواجهة lo غالبًا؟", "opts": ["Loopback", "Ethernet خارجي", "Wi-Fi", "واجهة طابعة"], "a": 0, "exp": "lo هي واجهة Loopback المستخدمة للاتصال داخل الجهاز نفسه."}, {"cat": "Kali 3 — Networking Inside Linux", "q": "أي عنوان يرتبط عادةً بـIPv4 Loopback؟", "opts": ["127.0.0.1", "192.168.1.1", "8.8.8.8", "10.0.0.1"], "a": 0, "exp": "127.0.0.1 هو عنوان Loopback الشائع في IPv4."}, {"cat": "Kali 3 — Networking Inside Linux", "q": "ما وظيفة traceroute؟", "opts": ["عرض القفزات التي يمر بها مسار الاتصال", "عرض صلاحيات الملف", "إنشاء مجلد", "فحص كلمات المرور"], "a": 0, "exp": "traceroute يساعد على معرفة الموجّهات أو القفزات على مسار الوصول إلى الوجهة."}, {"cat": "Kali 3 — Networking Inside Linux", "q": "إذا نجح ping إلى عنوان IP خارجي وفشل الوصول باستخدام اسم الموقع، فما الجزء الذي يستحق الفحص؟", "opts": ["DNS", "صلاحية تنفيذ ملف", "دقة الشاشة", "اسم المستخدم المحلي"], "a": 0, "exp": "نجاح الوصول إلى IP مع فشل الاسم قد يشير إلى مشكلة في حل أسماء DNS."}, {"cat": "Kali 3 — Networking Inside Linux", "q": "ما الأمر المستخدم في المحاضرة لقراءة إعدادات DNS من الملف؟", "opts": ["cat /etc/resolv.conf", "ip route", "chmod 644", "mkdir dns"], "a": 0, "exp": "الملف /etc/resolv.conf يحتوي إعدادات خوادم أسماء DNS في البيئة المعروضة."}, {"cat": "Kali 4 — Nmap", "q": "ما وظيفة nmap -sn في سياق المحاضرة؟", "opts": ["اكتشاف الأجهزة الحية دون إجراء فحص منافذ عادي", "تغيير نظام التشغيل", "حفظ كلمات المرور", "تحليل ملفات الصوت"], "a": 0, "exp": "-sn يركز على Host Discovery ولا ينفذ فحص المنافذ المعتاد."}, {"cat": "Kali 4 — Nmap", "q": "ماذا تعني حالة المنفذ open؟", "opts": ["يوجد تطبيق أو خدمة تستقبل الاتصالات على المنفذ", "الجدار الناري يمنع معرفة الحالة دائمًا", "المنفذ غير موجود", "الجهاز مغلق تمامًا"], "a": 0, "exp": "open تعني أن هناك خدمة تستمع على المنفذ ويمكن الوصول إليها وفق نتيجة الفحص."}, {"cat": "Kali 4 — Nmap", "q": "ماذا تعني حالة filtered؟", "opts": ["تعذر تحديد إن كان المنفذ مفتوحًا بسبب ترشيح أو منع حركة المرور", "الخدمة تعمل بالتأكيد", "المنفذ مغلق بالتأكيد", "الجهاز لا يملك عنوان IP"], "a": 0, "exp": "filtered تعني أن آلية ترشيح تمنع الوصول أو تمنع تحديد حالة المنفذ بوضوح."}, {"cat": "Kali 4 — Nmap", "q": "أي خيار يستخدم لاكتشاف إصدارات الخدمات؟", "opts": ["-sV", "-sn", "-oN", "-v"], "a": 0, "exp": "الخيار -sV يحاول التعرف على الخدمة وإصدارها."}, {"cat": "Kali 4 — Nmap", "q": "أي خيار يستخدم لمحاولة تخمين نظام التشغيل؟", "opts": ["-O", "-p", "-oN", "-sn"], "a": 0, "exp": "الخيار -O يفعّل OS Detection، وقد يحتاج صلاحيات مرتفعة."}, {"cat": "Kali 4 — Nmap", "q": "ما وظيفة -oN lab_scan.txt؟", "opts": ["حفظ نتيجة الفحص بصيغة نصية عادية في الملف المحدد", "فحص أول 10 منافذ فقط", "تخمين كلمة المرور", "إيقاف الفحص"], "a": 0, "exp": "-oN يكتب مخرجات Nmap بصيغة Normal إلى الملف المحدد."}, {"cat": "Kali 4 — Nmap", "q": "لماذا يجب الحصول على إذن واضح قبل إجراء فحص Nmap؟", "opts": ["لأن الفحص يرسل حركة مرور فعلية إلى الأنظمة المستهدفة", "لأنه لا يعمل إلا على أجهزة Windows", "لأنه يحذف نظام التشغيل", "لأنه يغير كل عناوين IP"], "a": 0, "exp": "Nmap أداة فحص نشط؛ يجب قصر استخدامها على الأجهزة والشبكات المملوكة أو المصرح بفحصها."}, {"cat": "Kali 4 — Nmap", "q": "ظهر في نتيجة فحص جهاز داخل المعمل 22/tcp open ssh. ما الاستنتاج الأنسب؟", "opts": ["من المرجح وجود خدمة SSH تستمع على المنفذ 22", "خدمة HTTP تعمل على المنفذ 22", "الجهاز لا يحتوي خدمات", "هذا يثبت وجود اختراق"], "a": 0, "exp": "المنفذ 22 يرتبط عادةً بخدمة SSH، لكن النتيجة وحدها لا تثبت وجود اختراق."}, {"cat": "Kali 5 — Wireshark", "q": "ما وظيفة Wireshark الأساسية؟", "opts": ["التقاط وتحليل حزم الشبكة", "إنشاء عناوين IP", "تغيير صلاحيات الملفات", "إدارة حسابات المستخدمين"], "a": 0, "exp": "Wireshark محلل بروتوكولات يلتقط حركة المرور ويعرض تفاصيل الحزم."}, {"cat": "Kali 5 — Wireshark", "q": "أي فلتر يعرض حزم ICMP مثل Ping؟", "opts": ["icmp", "dns", "http", "tcp.port == 80"], "a": 0, "exp": "فلتر icmp يعرض الحزم التي تستخدم بروتوكول ICMP."}, {"cat": "Kali 5 — Wireshark", "q": "أي فلتر يعرض استعلامات DNS؟", "opts": ["dns", "icmp", "http", "ip.addr == 1.1.1.1"], "a": 0, "exp": "فلتر dns يصفّي الحزم المرتبطة ببروتوكول DNS."}, {"cat": "Kali 5 — Wireshark", "q": "ماذا يفعل Follow TCP Stream؟", "opts": ["يجمع بيانات المحادثة المرتبطة بتدفق TCP في عرض واحد", "يبدأ تشغيل الراوتر", "يحذف الحزم", "يغير عنوان MAC"], "a": 0, "exp": "Follow TCP Stream يعرض أجزاء التدفق المرتبطة بالمحادثة بشكل متسلسل."}, {"cat": "Kali 5 — Wireshark", "q": "أي طبقة ترتبط بعناوين MAC في تشريح الحزمة؟", "opts": ["Ethernet / Data Link", "Network", "Transport", "Application"], "a": 0, "exp": "عناوين MAC تظهر ضمن ترويسة Ethernet المرتبطة بطبقة Data Link."}, {"cat": "Kali 5 — Wireshark", "q": "لماذا قد تظهر بيانات نموذج تسجيل دخول HTTP كنص مقروء في الالتقاط؟", "opts": ["لأن HTTP العادي لا يوفر تشفير TLS للبيانات", "لأن Wireshark يفك كل أنواع التشفير", "لأن عنوان IP كلمة مرور", "لأن DNS يحولها إلى نص"], "a": 0, "exp": "HTTP دون TLS لا يشفر محتوى الطلب، لذلك قد يكون مقروءًا لمن يستطيع التقاطه."}, {"cat": "Kali 5 — Wireshark", "q": "ما الذي يوفره HTTPS مقارنةً بـHTTP؟", "opts": ["حماية الاتصال باستخدام TLS لتشفير البيانات أثناء النقل والتحقق من هوية الخادم", "سرعة أعلى دائمًا", "إخفاء عنوان IP عن كل الأجهزة", "منع وجود أي حزم في الشبكة"], "a": 0, "exp": "HTTPS يستخدم TLS لحماية البيانات أثناء انتقالها، لكنه لا يجعل الإنترنت آمنًا بنسبة 100%."}, {"cat": "Kali 5 — Wireshark", "q": "ما امتداد ملف الالتقاط الذي استخدمته المحاضرة؟", "opts": [".pcapng", ".docx", ".pptx", ".exe"], "a": 0, "exp": "المحاضرة استخدمت صيغة pcapng لحفظ جلسة الالتقاط."}, {"cat": "Kali 6 — Password Security & John the Ripper", "q": "ما المقصود بـHashing؟", "opts": ["تحويل البيانات إلى قيمة ناتجة باستخدام دالة هاش أحادية الاتجاه", "ضغط الملفات لاستعادتها كما كانت دائمًا", "تشفير يمكن فكه بالمفتاح نفسه فقط", "تغيير عنوان IP"], "a": 0, "exp": "الهاش ينتج قيمة بصمة من المدخل، ولا يُصمم ليكون عملية عكسية لاستعادة النص الأصلي."}, {"cat": "Kali 6 — Password Security & John the Ripper", "q": "ما الذي يُفترض أن يخزنه الموقع بصورة آمنة للتحقق من كلمة المرور؟", "opts": ["ناتج اشتقاق/هاش كلمة المرور مع إعدادات وملح مناسبين", "كلمة المرور كنص واضح", "اسم المستخدم فقط", "عنوان MAC"], "a": 0, "exp": "أنظمة تخزين كلمات المرور الآمنة تحفظ ناتج خوارزمية مخصصة لكلمات المرور مع Salt، وليس النص الواضح."}, {"cat": "Kali 6 — Password Security & John the Ripper", "q": "ما المقصود بـDictionary Attack؟", "opts": ["تجربة كلمات شائعة أو مدرجة في قائمة تخمين", "تجربة كل الاحتمالات الممكنة دون قائمة", "تشفير القرص الصلب", "تغيير كلمة المرور تلقائيًا"], "a": 0, "exp": "هجوم القاموس يعتمد على قوائم كلمات متوقعة بدل تجربة كل الاحتمالات."}, {"cat": "Kali 6 — Password Security & John the Ripper", "q": "ما المقصود بـBrute Force؟", "opts": ["تجربة احتمالات كثيرة وفق مساحة البحث المحددة", "تجربة أسماء المواقع فقط", "فحص منافذ الشبكة", "مراقبة حزم DNS"], "a": 0, "exp": "القوة الغاشمة تعتمد على تجربة مجموعات احتمالات حتى يتحقق التطابق."}, {"cat": "Kali 6 — Password Security & John the Ripper", "q": "ما الدور الذي يؤديه John the Ripper في المحاضرة؟", "opts": ["اختبار هاشات كلمات مرور تدريبية باستخدام تخمينات", "التقاط حزم Wi-Fi", "إدارة عناوين IP", "إنشاء صفحات ويب"], "a": 0, "exp": "John أداة تدقيق كلمات مرور، وقد استخدمت المحاضرة ملف هاشات تدريبيًا معدًا مسبقًا."}, {"cat": "Kali 6 — Password Security & John the Ripper", "q": "لماذا يجب أن يكون تدريب John على ملفات مخصصة ومصرح بها فقط؟", "opts": ["لأن اختبار كلمات مرور أو هاشات حقيقية دون إذن قد ينتهك الخصوصية والقانون", "لأن الأداة لا تعمل على Linux", "لأن الهاش لا يحتوي بيانات", "لأن التدريب يحتاج اتصال إنترنت دائمًا"], "a": 0, "exp": "التمرين يجب أن يبقى داخل نطاق تدريبي مصرح به ويحترم خصوصية الآخرين."}, {"cat": "Kali 6 — Password Security & John the Ripper", "q": "أي خيار يُعد من وسائل تقوية حماية الحساب؟", "opts": ["استخدام كلمة مرور فريدة وطويلة مع تفعيل 2FA", "إعادة استخدام كلمة المرور نفسها", "كتابة كلمة المرور على ملصق ظاهر", "استخدام 123456"], "a": 0, "exp": "كلمة مرور فريدة وقوية مع المصادقة متعددة العوامل تقلل مخاطر الاستيلاء على الحساب."}, {"cat": "Kali 6 — Password Security & John the Ripper", "q": "ما فائدة Password Manager؟", "opts": ["إنشاء وتخزين كلمات مرور فريدة بطريقة منظمة وآمنة", "مشاركة كلمة المرور مع الجميع", "إلغاء الحاجة إلى قفل الجهاز", "تحويل كلمات المرور إلى عناوين IP"], "a": 0, "exp": "مدير كلمات المرور يساعد على استخدام كلمات مرور مختلفة وقوية دون الحاجة إلى حفظها كلها."}];
+const EXAM_TITLE = "Final Cybersecurity Exam - Kids LV03";
+let questions = [];
+let answers = [];
+let current = 0;
+let submitted = false;
+let printUnlocked = false;
+
+const $ = id => document.getElementById(id);
+function shuffle(arr){
+ const a = arr.slice();
+ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+ return a;
+}
+function localDateISO(){
+ const d=new Date(); const offset=d.getTimezoneOffset(); return new Date(d.getTime()-offset*60000).toISOString().slice(0,10);
+}
+$("examDate").value=localDateISO();
+
+function prepareExam(){
+ questions=shuffle(BANK).map((q,index)=>{
+   const optionObjects=q.opts.map((text,i)=>({text,correct:i===q.a}));
+   const randomized=shuffle(optionObjects);
+   return {...q,opts:randomized.map(x=>x.text),correctIndex:randomized.findIndex(x=>x.correct),displayNo:index+1};
+ });
+ answers=Array(questions.length).fill(null);
+}
+let remainingSeconds = 60 * 60;
+let timerInterval = null;
+let timeExpired = false;
+
+function updateCounts(){
+ const done=answers.filter(x=>x!==null).length;
+ $("answeredCount").textContent=`تمت الإجابة: ${done} / 100`;
+ $("progressFill").style.width=done+"%";
+}
+function renderAllQuestions(){
+ const container=$("allQuestions");
+ container.innerHTML="";
+ questions.forEach((q,index)=>{
+   const card=document.createElement("article");
+   card.className="question-card";
+   const meta=document.createElement("div");
+   meta.className="question-meta";
+   const tag=document.createElement("span");
+   tag.className="pill";
+   tag.textContent=`السؤال ${index+1}`;
+   const cat=document.createElement("span");
+   cat.className="sub";
+   cat.textContent=q.cat;
+   meta.append(tag,cat);
+   const title=document.createElement("div");
+   title.className="question-title";
+   title.textContent=q.q;
+   const opts=document.createElement("div");
+   opts.className="options";
+   q.opts.forEach((opt,i)=>{
+     const label=document.createElement("label");
+     label.className="option";
+     const radio=document.createElement("input");
+     radio.type="radio";
+     radio.name=`answer-${index}`;
+     radio.value=i;
+     radio.checked=answers[index]===i;
+     radio.disabled=timeExpired;
+     radio.addEventListener("change",()=>{
+       if(timeExpired || submitted) return;
+       answers[index]=i;
+       updateCounts();
+     });
+     const text=document.createElement("span");
+     text.textContent=String.fromCharCode(65+i)+". "+opt;
+     label.append(radio,text);
+     opts.append(label);
+   });
+   card.append(meta,title,opts);
+   container.append(card);
+ });
+ updateCounts();
+}
+function updateTimerDisplay(){
+ const mm=String(Math.floor(remainingSeconds/60)).padStart(2,"0");
+ const ss=String(remainingSeconds%60).padStart(2,"0");
+ $("timer").textContent=`${mm}:${ss}`;
+ if(remainingSeconds<=300) $("timer").classList.add("warning");
+}
+function stopTimer(){
+ if(timerInterval!==null){clearInterval(timerInterval);timerInterval=null;}
+}
+function lockExamForTimeout(){
+ if(timeExpired || submitted) return;
+ timeExpired=true;
+ stopTimer();
+ $("timeExpired").classList.remove("hidden");
+ document.querySelectorAll('#allQuestions input[type="radio"]').forEach(el=>el.disabled=true);
+ $("submitBtn").textContent="تسليم إجباري — انتهى الوقت";
+ $("submitBtn").classList.add("secondary");
+ alert("انتهت الساعة المخصصة للامتحان. تم قفل جميع الإجابات، وسيتم تسليم الورقة الآن.");
+ submitExam();
+}
+function startTimer(){
+ remainingSeconds=60*60;
+ updateTimerDisplay();
+ stopTimer();
+ timerInterval=setInterval(()=>{
+   if(submitted) {stopTimer();return;}
+   remainingSeconds--;
+   updateTimerDisplay();
+   if(remainingSeconds<=0) lockExamForTimeout();
+ },1000);
+}
+$("startBtn").addEventListener("click",()=>{
+ const name=$("studentName").value.trim(),age=Number($("studentAge").value);
+ if(!name||!age||age<8||age>18){$("introError").textContent="من فضلك اكتب الاسم والعمر الصحيح قبل بدء الامتحان.";return;}
+ $("introError").textContent="";
+ prepareExam();
+ answers=Array(questions.length).fill(null);
+ timeExpired=false;
+ $("intro").classList.add("hidden");
+ $("examPanel").classList.remove("hidden");
+ renderAllQuestions();
+ startTimer();
+ window.scrollTo({top:0,behavior:"smooth"});
+});
+$("submitBtn").addEventListener("click",()=>{
+ if(timeExpired){submitExam();return;}
+ const missing=answers.filter(x=>x===null).length;
+ if(missing>0){
+  const ok=confirm(`لم تُجب عن ${missing} سؤالًا. هل تريد تسليم الامتحان الآن؟ ستُحسب هذه الأسئلة كأسئلة منسية.`);
+  if(!ok)return;
+ }else{
+  if(!confirm("هل أنت متأكد من تسليم ورقة الإجابة؟ لن تتمكن من تعديل الإجابات بعد التسليم."))return;
+ }
+ submitExam();
+});
+function submitExam(){
+ if(submitted) return;
+ submitted=true;
+ stopTimer();
+ let correct=0,wrong=0,blank=0;
+ questions.forEach((q,i)=>{if(answers[i]===null)blank++;else if(answers[i]===q.correctIndex)correct++;else wrong++;});
+ $("score").textContent=`${correct} / 100`;
+ $("correctCount").textContent=correct;$("wrongCount").textContent=wrong;$("blankCount").textContent=blank;
+ const name=$("studentName").value.trim(),age=$("studentAge").value,date=$("examDate").value;
+ const displayDate=new Date(date+"T00:00:00").toLocaleDateString("ar-EG",{year:"numeric",month:"long",day:"numeric"});
+ $("studentSummary").textContent=`الطالب: ${name}  |  العمر: ${age}  |  التاريخ: ${displayDate}`;
+ $("printStudentName").textContent=`اسم الطالب: ${name}  |  العمر: ${age}`;
+ $("printExamDate").textContent=`تاريخ الامتحان: ${displayDate}`;
+ const list=$("reviewList");list.innerHTML="";
+ questions.forEach((q,i)=>{
+  const status=answers[i]===null?"is-blank":answers[i]===q.correctIndex?"is-correct":"is-wrong";
+  const card=document.createElement("article");card.className="review-item "+status;
+  const h=document.createElement("h3");h.textContent=`${i+1}. ${q.q}`;card.append(h);
+  const cat=document.createElement("div");cat.className="sub";cat.textContent=q.cat;card.append(cat);
+  const student=document.createElement("p");
+  const isCorrect=answers[i]===q.correctIndex;
+  student.className="answer-line student-answer "+(answers[i]===null?"blank-choice":isCorrect?"correct-choice":"wrong-choice");
+  student.textContent="إجابة الطالب: "+(answers[i]===null?"لم تتم الإجابة":q.opts[answers[i]])+(answers[i]===null?"":" — "+(isCorrect?"✔ إجابة صحيحة":"✘ إجابة خاطئة"));
+  card.append(student);
+  const right=document.createElement("p");right.className="answer-line correct-answer";
+  right.textContent="الإجابة الصحيحة: "+q.opts[q.correctIndex];card.append(right);
+  const explanation=document.createElement("div");explanation.className="explain";explanation.textContent="التوضيح: "+q.exp;card.append(explanation);
+  list.append(card);
+ });
+ $("examPanel").classList.add("hidden");$("reviewPanel").classList.remove("hidden");
+ document.title=`${EXAM_TITLE} - ${name}`;
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+$("printBtn").addEventListener("click",()=>{
+ const oldTitle=document.title;
+ const safeName=$("studentName").value.trim().replace(/[\\/:*?"<>|]/g,"-");
+ document.title=`${EXAM_TITLE} - ${safeName}`;
+ $("printStatus").textContent="تم فتح نافذة الطباعة. اختر حفظ كـ PDF لإكمال الإجراء.";
+ window.print();
+ // لا توفر المتصفحات إشارة موثوقة تؤكد أن المستخدم حفظ PDF بالفعل؛
+ // لذلك نفتح السماح بالمغادرة بعد استدعاء الطباعة، مع توضيح ذلك للمستخدم.
+ printUnlocked=true;
+ $("printStatus").textContent="تم فتح نافذة الطباعة. إذا لم تحفظ PDF، يمكنك الضغط على زر الطباعة مرة أخرى.";
+});
+window.addEventListener("beforeunload",e=>{
+ if(submitted&&!printUnlocked){e.preventDefault();e.returnValue="يرجى طباعة أو حفظ نتيجة الامتحان أولًا.";}
+});
+</script>
+</body>
+</html>
